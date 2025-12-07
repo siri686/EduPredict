@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Adaptive Smart Classroom</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+
+            /* Use Flask's url_for to get static path */
+            background-image: 
+                linear-gradient(to right, rgba(116,235,213,0.6), rgba(172,182,229,0.6)),
+                url("{{ url_for('static', filename='images/background.jpg') }}");
+            
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        /* Rest of your CSS here... */
+    </style
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand ms-3" href="/">Smart Classroom</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav ms-auto me-3">
+      <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="/teacher">Teacher Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link" href="/login">Student Login</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <h2 class="mb-4">Student Performance Prediction</h2>
+
+  <form action="/predict" method="post">
+    <div class="mb-3">
+        <label class="form-label">Student Name</label>
+        <input type="text" class="form-control" name="name" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Attendance</label>
+      <input type="number" class="form-control" name="attendance" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Quiz Marks</label>
+      <input type="number" class="form-control" name="quiz" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Assignment Marks</label>
+      <input type="number" class="form-control" name="assignment" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Final Exam Marks</label>
+      <input type="number" class="form-control" name="final_exam" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Predict Level</button>
+  </form>
+
+  {% if prediction %}
+  <div class="mt-4 alert alert-info">
+      <h4>{{ student_name }} - Level: {{ prediction }}</h4>
+      <p>Recommendation: {{ recommendation }}</p>
+  </div>
+  {% endif %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* General body background */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to right, #74ebd5, #ACB6E5); /* smooth gradient */
+    min-height: 100vh;
+}
+
+/* Center content */
+.container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+/* Card style for dashboards and forms */
+.card {
+    background-color: #ffffffcc; /* white with slight transparency */
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #333;
+    text-align: center;
+}
+
+/* Buttons */
+button, .btn {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover, .btn:hover {
+    background-color: #45a049;
+}
+
+/* Input fields */
+input[type=text], input[type=number] {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 20px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}

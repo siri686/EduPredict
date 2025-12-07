@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <!-- ✅ NAV BUTTONS -->
+    <div class="d-flex justify-content-between mb-3">
+        <a href="/" class="btn btn-primary">🏠 Home</a>
+        <a href="/login" class="btn btn-success">Login as Another Student</a>
+    </div>
+
+    <h2>Student Dashboard</h2>
+
+    <p><strong>Name:</strong> {{ student.name }}</p>
+    <p><strong>Predicted Level:</strong> {{ student.level }}</p>
+    <p><strong>Recommendation:</strong> {{ recommendation }}</p>
+
+    <!-- ✅ PERFORMANCE TABLE -->
+    <h4 class="mt-4">Performance</h4>
+    <table class="table table-striped">
+        <tr>
+            <th>Attendance</th>
+            <th>Quiz</th>
+            <th>Assignment</th>
+            <th>Final Exam</th>
+        </tr>
+        <tr>
+            <td>{{ student.attendance }}</td>
+            <td>{{ student.quiz }}</td>
+            <td>{{ student.assignment }}</td>
+            <td>{{ student.final_exam }}</td>
+        </tr>
+    </table>
+
+    <!-- ✅ RECOMMENDED LEARNING RESOURCES -->
+    <h4 class="mt-5">📚 Recommended Learning Resources</h4>
+
+    {% if student.level == "Weak" %}
+        <ul>
+            <li><a href="https://www.w3schools.com" target="_blank">W3Schools – Basics</a></li>
+            <li><a href="https://www.javatpoint.com" target="_blank">JavaTpoint – Step by Step</a></li>
+            <li><a href="https://www.tutorialspoint.com" target="_blank">TutorialsPoint</a></li>
+        </ul>
+    {% elif student.level == "Average" %}
+        <ul>
+            <li><a href="https://www.geeksforgeeks.org" target="_blank">GeeksForGeeks – Practice</a></li>
+            <li><a href="https://www.w3schools.com" target="_blank">W3Schools – Intermediate</a></li>
+        </ul>
+    {% else %}
+        <ul>
+            <li><a href="https://www.geeksforgeeks.org" target="_blank">GeeksForGeeks – Advanced</a></li>
+            <li><a href="https://leetcode.com" target="_blank">LeetCode – Problem Solving</a></li>
+            <li><a href="https://www.hackerrank.com" target="_blank">HackerRank</a></li>
+        </ul>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
